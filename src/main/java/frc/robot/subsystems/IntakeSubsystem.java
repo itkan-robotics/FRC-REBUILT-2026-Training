@@ -29,7 +29,7 @@ public class IntakeSubsystem extends SubsystemBase {
   TalonFXConfiguration intakeConfig = new TalonFXConfiguration();
   TalonFXConfiguration pivotConfig = new TalonFXConfiguration();
   final MotionMagicVoltage m_request = new MotionMagicVoltage(0);
-
+  //THIS COMMENT IS A NEW COMPLETELY INNOVATIVE FEATURE TRUST
 
 
   public IntakeSubsystem() {
