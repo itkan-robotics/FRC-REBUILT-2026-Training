@@ -25,6 +25,7 @@ public class IntakeSubsystem extends SubsystemBase {
   private TalonFX pivotIntakeMotor = new TalonFX(IntakeConstants.pivotMotorPort);
 
   //COMMENT TO FORCE NEEDING TO PULL CODE DELETE LATER
+  //COMMENT THAT WILL NO LONGER CAUSE A MERGE CONFLICT DELETE LATER
   TalonFXConfiguration intakeConfig = new TalonFXConfiguration();
   TalonFXConfiguration pivotConfig = new TalonFXConfiguration();
   final MotionMagicVoltage m_request = new MotionMagicVoltage(0);
