@@ -50,6 +50,7 @@ public class ShooterSubsystem extends SubsystemBase {
   }
  public void setShooterMotors(int speed){
     bottomShooter.set(speed);
+    //bottom shooter is very important, so we set the other two to follow it
   }
 
   public Command setShooterVelocity(double velocity){
