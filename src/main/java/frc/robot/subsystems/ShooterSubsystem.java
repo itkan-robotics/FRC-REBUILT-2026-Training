@@ -12,37 +12,29 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants.ShooterConstants;
 import frc.robot.util.PhoenixUtil;
 
-//zoya was here!!!
-
 public class ShooterSubsystem extends SubsystemBase {
+  private TalonFX bottomShooter = new TalonFX(22);
+  private TalonFX leftShooter = new TalonFX(21);
+  private TalonFX rightShooter = new TalonFX(13);
+  private final VelocityVoltage request = new VelocityVoltage(0).withSlot(0);
+  private TalonFXConfiguration shooterConfig = new TalonFXConfiguration();
 
-  private TalonFX bottomShooter = new TalonFX(ShooterConstants.bottomMotorPort);
-  private TalonFX rightShooter = new TalonFX(ShooterConstants.rightMotorPort);
-  private TalonFX leftShooter = new TalonFX(ShooterConstants.leftMotorPort);
-
-  TalonFXConfiguration config = new TalonFXConfiguration();
-
-  final VelocityVoltage m_request = new VelocityVoltage(0).withSlot(0);
   /** Creates a new ShooterSubsystem. */
   public ShooterSubsystem() {
-
     rightShooter.setControl(new Follower(bottomShooter.getDeviceID(), MotorAlignmentValue.Opposed));
-
     leftShooter.setControl(new Follower(bottomShooter.getDeviceID(), MotorAlignmentValue.Aligned));
+    Slot0Configs slot0 = shooterConfig.Slot0;
+    slot0.kS = 0.3;
+    slot0.kV = 0.12;
+    slot0.kA = 0;
+    slot0.kG = 0;
+    slot0.kP = 0.37;
+    slot0.kI = 0;
+    slot0.kD = 0;
 
-    Slot0Configs slot0 = config.Slot0;
-    slot0.kS = ShooterConstants.kS;
-    slot0.kV = ShooterConstants.kV;
-    slot0.kA = ShooterConstants.kA;
-    slot0.kG = ShooterConstants.kG;
-    slot0.kP = ShooterConstants.kP;
-    slot0.kI = ShooterConstants.kI;
-    slot0.kD = ShooterConstants.kD;
-
-    PhoenixUtil.tryUntilOk(5, () -> bottomShooter.getConfigurator().apply(config));
+    PhoenixUtil.tryUntilOk(5, () -> bottomShooter.getConfigurator().apply(shooterConfig));
   }
 
   @Override
@@ -50,22 +42,17 @@ public class ShooterSubsystem extends SubsystemBase {
     // This method will be called once per scheduler run
   }
 
-  public void setShooterMotors(int speed) {
+  public void setShooters(double speed) {
     bottomShooter.set(speed);
-    //bottom shooter is very important, so we set the other two to follow it
+    leftShooter.set(speed);
+    rightShooter.set(speed);
+  }
+
+  public Command stopShooters() {
+    return run(() -> setShooters(0));
   }
 
   public Command setShooterVelocity(double velocity) {
-    return run(
-        () -> {
-          bottomShooter.setControl(m_request.withVelocity(velocity));
-        });
-  }
-
-  public Command shooterDefaultCommand() {
-    return run(
-        () -> {
-          setShooterMotors(0);
-        });
+    return run(() -> bottomShooter.setControl(request.withVelocity(velocity)));
   }
 }
