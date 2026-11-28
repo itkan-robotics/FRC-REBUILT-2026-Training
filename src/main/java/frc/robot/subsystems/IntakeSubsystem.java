@@ -4,7 +4,6 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -25,7 +24,6 @@ public class IntakeSubsystem extends SubsystemBase {
     intakeConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
     intakeConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     intakeConfig.CurrentLimits.StatorCurrentLimit = 70.0;
-    intakeConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
     leftIntakeMotor.getConfigurator().apply(intakeConfig);
     rightIntakeMotor.setControl(
         new Follower(leftIntakeMotor.getDeviceID(), MotorAlignmentValue.Opposed));
