@@ -12,6 +12,7 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
+import frc.robot.subsystems.ConveyorSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.subsystems.TransferSubsystem;
@@ -31,6 +32,7 @@ public class RobotContainer {
   private final IntakeSubsystem pivot = new IntakeSubsystem();
   private final ShooterSubsystem shooter = new ShooterSubsystem();
   private final TransferSubsystem transfer = new TransferSubsystem();
+  private final ConveyorSubsystem conveyor = new ConveyorSubsystem();
 
   // Dashboard inputs
   // private final LoggedDashboardChooser<Command> autoChooser;
