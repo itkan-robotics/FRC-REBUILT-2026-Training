@@ -17,6 +17,7 @@ import frc.robot.util.PhoenixUtil;
 
 //zoya was here!!!
 
+
 public class ShooterSubsystem extends SubsystemBase {
 
   private TalonFX bottomShooter = new TalonFX(ShooterConstants.bottomMotorPort);
@@ -69,3 +70,5 @@ public class ShooterSubsystem extends SubsystemBase {
         });
   }
 }
+
+//shooter code 
