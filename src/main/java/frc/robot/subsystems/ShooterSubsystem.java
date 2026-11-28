@@ -10,7 +10,6 @@ import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
-
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ShooterConstants;
@@ -30,11 +29,11 @@ public class ShooterSubsystem extends SubsystemBase {
   /** Creates a new ShooterSubsystem. */
   public ShooterSubsystem() {
 
-   rightShooter.setControl(new Follower(bottomShooter.getDeviceID(), MotorAlignmentValue.Opposed));
+    rightShooter.setControl(new Follower(bottomShooter.getDeviceID(), MotorAlignmentValue.Opposed));
 
-   leftShooter.setControl(new Follower(bottomShooter.getDeviceID(), MotorAlignmentValue.Aligned));
+    leftShooter.setControl(new Follower(bottomShooter.getDeviceID(), MotorAlignmentValue.Aligned));
 
-   Slot0Configs slot0 = config.Slot0;
+    Slot0Configs slot0 = config.Slot0;
     slot0.kS = ShooterConstants.kS;
     slot0.kV = ShooterConstants.kV;
     slot0.kA = ShooterConstants.kA;
@@ -50,21 +49,23 @@ public class ShooterSubsystem extends SubsystemBase {
   public void periodic() {
     // This method will be called once per scheduler run
   }
- public void setShooterMotors(int speed){
+
+  public void setShooterMotors(int speed) {
     bottomShooter.set(speed);
     //bottom shooter is very important, so we set the other two to follow it
   }
 
-  public Command setShooterVelocity(double velocity){
-     return run(() -> {
-      bottomShooter.setControl(m_request.withVelocity(velocity));
-    });
+  public Command setShooterVelocity(double velocity) {
+    return run(
+        () -> {
+          bottomShooter.setControl(m_request.withVelocity(velocity));
+        });
   }
-  
- public Command shooterDefaultCommand() {
-    return run(() -> {
-      setShooterMotors(0);
-    });
+
+  public Command shooterDefaultCommand() {
+    return run(
+        () -> {
+          setShooterMotors(0);
+        });
   }
-  
 }
