@@ -15,6 +15,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ShooterConstants;
 import frc.robot.util.PhoenixUtil;
 
+//zoya was here!!!
+
 public class ShooterSubsystem extends SubsystemBase {
 
   private TalonFX bottomShooter = new TalonFX(ShooterConstants.bottomMotorPort);
@@ -50,6 +52,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
   public void setShooterMotors(int speed) {
     bottomShooter.set(speed);
+    //bottom shooter is very important, so we set the other two to follow it
   }
 
   public Command setShooterVelocity(double velocity) {
