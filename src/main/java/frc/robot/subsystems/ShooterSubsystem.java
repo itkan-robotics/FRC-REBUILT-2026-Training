@@ -61,6 +61,6 @@ public class ShooterSubsystem extends SubsystemBase {
   }
 
   public double getShooterSpeed(){
-    return bottomShooter.getVelocity();
+    return bottomShooter.getVelocity().getValueAsDouble();
   }
 }

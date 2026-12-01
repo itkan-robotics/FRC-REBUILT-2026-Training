@@ -11,9 +11,12 @@ public class FullShootCommand extends Command {
   /** Creates a new FullShootCommand. */
   ShooterSubsystem shooter;
   TransferSubsystem transfer;
+  double speed;
   public FullShootCommand(ShooterSubsystem shooter, TransferSubsystem transfer) {
     this.shooter = shooter;
     this.transfer = transfer;
+    this.speed = speed;
+    addRequirements(this.shooter, this.transfer);
     // Use addRequirements() here to declare subsystem dependencies.
   }
 
