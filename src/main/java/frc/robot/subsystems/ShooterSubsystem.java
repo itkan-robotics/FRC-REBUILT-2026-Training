@@ -52,7 +52,15 @@ public class ShooterSubsystem extends SubsystemBase {
     return run(() -> setShooters(0));
   }
 
-  public Command setShooterVelocity(double velocity) {
+  public Command setShooterVelocityCommand(double velocity) {
     return run(() -> bottomShooter.setControl(request.withVelocity(velocity)));
+  }
+
+  public void setShooterVelocity(double velocity) {
+    bottomShooter.setControl(request.withVelocity(velocity));
+  }
+
+  public double getShooterSpeed(){
+    return bottomShooter.getVelocity();
   }
 }

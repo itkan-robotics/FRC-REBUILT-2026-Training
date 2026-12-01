@@ -157,7 +157,7 @@ public class RobotContainer {
         .R1()
         .whileTrue(
             Commands.parallel(
-                shooter.setShooterVelocity(30),
+                shooter.setShooterVelocityCommand(30),
                 transfer.runTransferCommand(),
                 pivot.reversePivot()));
 
