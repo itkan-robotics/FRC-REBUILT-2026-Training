@@ -12,6 +12,7 @@ public class FullShootCommand extends Command {
   ShooterSubsystem shooter;
   TransferSubsystem transfer;
   double speed;
+  int tolerance;
   public FullShootCommand(ShooterSubsystem shooter, TransferSubsystem transfer) {
     this.shooter = shooter;
     this.transfer = transfer;
@@ -26,7 +27,15 @@ public class FullShootCommand extends Command {
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
-  public void execute() {}
+  public void execute() {
+    shooer.setVelocity(speed);
+
+    if(Math.abs(shooter.getShooterSpeed()-speed) <= tolerance) {
+      transfer.runTransfer(1);
+    } else {
+      transfer.runTransfer(0);
+    }
+  }
 
   // Called once the command ends or is interrupted.
   @Override

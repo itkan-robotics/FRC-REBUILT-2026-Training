@@ -33,6 +33,11 @@ public class IntakeSubsystem extends SubsystemBase {
     pivotConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
     pivotConfig.Slot0.kP = 1;
     pivotConfig.MotionMagic.MotionMagicAcceleration = 200;
+
+    pivotConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold = true;
+    pivotConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold = 40;
+    pivotConfig.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
+    pivotConfig.SoftwareLimitSwitch.ReverseSoftLimitThreshold = 0;
     pivot.getConfigurator().apply(pivotConfig);
   }
 
@@ -80,5 +85,10 @@ public class IntakeSubsystem extends SubsystemBase {
           setIntakeMotors(0);
         });
   }
-}
 
+
+  public void setIntakePivot(double pivotAngle) {
+      pivot.setControl(pos.withPosition(pivotAngle));
+
+  }
+}

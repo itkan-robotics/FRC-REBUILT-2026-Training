@@ -151,8 +151,9 @@ public class RobotContainer {
     // controller.circle().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
     controller
-        .R2()
+        .R2().whileTrue(new AgitateCommand(intake).andThen(intake.deployPivot));
         .whileTrue(Commands.parallel(transfer.runTransferCommand(), pivot.deployPivot()));
+
     controller
         .R1()
         .whileTrue(
